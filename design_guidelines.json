@@ -1,0 +1,265 @@
+{
+  "theme": {
+    "mode": "light",
+    "theme_archetype": "ARCHETYPE 4: SWISS & HIGH-CONTRAST + ARCHETYPE 1: ORGANIC & EARTHY PRECISION",
+    "rationale": "Data governance and sensitive information review (FedDGCAI) demands absolute visual authority, crystalline typography, high-contrast legibility, and zero visual ambiguity. We blend high-contrast Swiss structure (crisp gridlines, precise status chips, strict hierarchy) with deep navy (#0B192C) and slate tones, accented by federal gold/amber (#D97706) and authoritative cobalt (#1D4ED8) to ensure enterprise compliance rigor."
+  },
+  "typography": {
+    "heading_font": "Outfit Variable",
+    "body_font": "IBM Plex Sans",
+    "mono_font": "IBM Plex Mono",
+    "font_import": "@import \"@fontsource-variable/outfit\";\n@import \"@fontsource/ibm-plex-sans\";\n@import \"@fontsource/ibm-plex-mono\";",
+    "scale_px": {
+      "display": 52,
+      "h1": 38,
+      "h2": 28,
+      "h3": 20,
+      "body": 16,
+      "caption": 14
+    },
+    "rules": {
+      "headings": "Outfit Variable, font-bold or font-semibold, tracking-tight leading-tight",
+      "body": "IBM Plex Sans, font-normal, text-base leading-relaxed tracking-normal",
+      "labels": "IBM Plex Mono or IBM Plex Sans, text-xs uppercase tracking-[0.15em] font-semibold",
+      "citations_and_rules": "IBM Plex Mono, text-xs leading-normal font-medium bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200"
+    }
+  },
+  "colors": {
+    "accent": "#1D4ED8",
+    "on_accent": "#FFFFFF",
+    "accent_secondary": "#B45309",
+    "on_accent_secondary": "#FFFFFF",
+    "surfaces": [
+      {
+        "name": "page",
+        "kind": "solid",
+        "bg": "#F8FAFC",
+        "on_bg": "#0F172A",
+        "on_bg_muted": "#475569",
+        "roles": {
+          "link": "#1D4ED8",
+          "error": "#B91C1C",
+          "warning": "#B45309",
+          "success": "#15803D",
+          "border": "#E2E8F0"
+        }
+      },
+      {
+        "name": "panel",
+        "kind": "solid",
+        "bg": "#FFFFFF",
+        "on_bg": "#0F172A",
+        "on_bg_muted": "#64748B",
+        "roles": {
+          "link": "#1D4ED8",
+          "error": "#DC2626",
+          "warning": "#D97706",
+          "success": "#16A34A",
+          "border": "#E2E8F0"
+        }
+      },
+      {
+        "name": "inverse",
+        "kind": "solid",
+        "bg": "#0F172A",
+        "on_bg": "#F8FAFC",
+        "on_bg_muted": "#94A3B8",
+        "roles": {
+          "link": "#60A5FA",
+          "error": "#F87171",
+          "warning": "#FBBF24",
+          "success": "#4ADE80",
+          "border": "#334155"
+        }
+      },
+      {
+        "name": "header_nav",
+        "kind": "solid",
+        "bg": "#0B192C",
+        "on_bg": "#FFFFFF",
+        "on_bg_muted": "#94A3B8",
+        "roles": {
+          "link": "#93C5FD",
+          "badge": "#1E293B",
+          "border": "#1E3A5F"
+        }
+      },
+      {
+        "name": "aggregation_risk_card",
+        "kind": "solid",
+        "bg": "#FEF2F2",
+        "on_bg": "#7F1D1D",
+        "on_bg_muted": "#991B1B",
+        "roles": {
+          "border": "#FECACA",
+          "badge_bg": "#FEE2E2",
+          "badge_text": "#991B1B",
+          "icon": "#DC2626"
+        }
+      },
+      {
+        "name": "recommendation_panel_approved",
+        "kind": "solid",
+        "bg": "#F0FDF4",
+        "on_bg": "#14532D",
+        "on_bg_muted": "#166534",
+        "roles": {
+          "border": "#BBF7D0",
+          "badge_bg": "#DCFCE7",
+          "badge_text": "#15803D"
+        }
+      },
+      {
+        "name": "recommendation_panel_escalate",
+        "kind": "solid",
+        "bg": "#FFFBEB",
+        "on_bg": "#78350F",
+        "on_bg_muted": "#92400E",
+        "roles": {
+          "border": "#FDE68A",
+          "badge_bg": "#FEF3C7",
+          "badge_text": "#B45309"
+        }
+      },
+      {
+        "name": "question_banner",
+        "kind": "solid",
+        "bg": "#EFF6FF",
+        "on_bg": "#1E3A8A",
+        "on_bg_muted": "#1E40AF",
+        "roles": {
+          "border": "#BFDBFE",
+          "badge_bg": "#DBEAFE",
+          "badge_text": "#1D4ED8"
+        }
+      }
+    ]
+  },
+  "entry_surfaces": {
+    "/": "split layout: left side role switch (Engineer vs Reviewer) + quick governance triage metrics, right side active request queue with status filters and quick-submit action",
+    "/requests/new": "governance submission intake form: request metadata left, attachment parser & related request linker right",
+    "/requests/:id": "3-question AI analysis cockpit: top metadata + confidence score, main 3-column analysis (Information Types, Applicable Rules & Citations, Storage/Access/Sharing), aggregation risk matrix, missing-info interactive responses, reviewer decision & audit log",
+    "/guidance": "searchable data taxonomy, classification guidance, and handling requirements repository with admin edit modal"
+  },
+  "core_governance_questions": [
+    {
+      "id": "q1",
+      "question": "What kind of information are we dealing with?",
+      "ui_treatment": "Pills identifying sensitive data types (PII, CUI, EAR99, ITAR, Proprietary, Financial, Critical Infrastructure, etc.) with confidence level % and highlighted snippet preview"
+    },
+    {
+      "id": "q2",
+      "question": "What rules apply to it?",
+      "ui_treatment": "Legal/Taxonomy citation cards referencing specific guidance clauses (e.g., NIST SP 800-171 §3.1, FedRAMP High, ITAR §120.10, HIPAA Privacy Rule) with expandable rationale"
+    },
+    {
+      "id": "q3",
+      "question": "Where can it be stored, accessed, or shared?",
+      "ui_treatment": "Triple-grid matrix with clear iconography for approved storage environments (e.g., GovCloud High Enclave), authorized access roles (e.g., US Persons, Secret Clearance), and permitted sharing boundaries"
+    }
+  ],
+  "aggregation_risk_architecture": {
+    "description": "Crucial capability: flags when individual attachments or combined requests reveal sensitive emergent capabilities, locations, or schedules that are not evident in isolation.",
+    "categories": [
+      {
+        "category": "Capability",
+        "icon": "Cpu",
+        "description": "Combining engineering specs with performance logs reveals operational payload capacity or proprietary design limits."
+      },
+      {
+        "category": "Location",
+        "icon": "MapPin",
+        "description": "Cross-referencing sensor deployment notes with vendor contracts reveals undisclosed testing facility coordinates."
+      },
+      {
+        "category": "Schedule",
+        "icon": "CalendarClock",
+        "description": "Merging procurement PO dates with transport logistics creates an unclassified timeline of mission-critical launch milestones."
+      }
+    ],
+    "visual_treatment": "Dedicated Alert Card with warning badge, connected node graph/chips showing which documents linked to trigger the alert, risk severity indicator (High/Medium/Critical), and recommended reviewer mitigation."
+  },
+  "role_picker_spec": {
+    "description": "Top navbar role switcher allowing instant toggle between 'Engineer (Submitter)' and 'Authorized Reviewer (Compliance Officer)' without cumbersome auth barriers.",
+    "roles": [
+      {
+        "id": "engineer",
+        "name": "Sarah Chen, Lead Systems Engineer",
+        "badge": "Engineer Mode",
+        "actions_allowed": ["Submit New Request", "Answer Missing Info Questions", "Re-run AI Analysis", "View Guidance"]
+      },
+      {
+        "id": "reviewer",
+        "name": "Marcus Vance, Chief Data Governance Reviewer",
+        "badge": "Authorized Reviewer",
+        "actions_allowed": ["Make Final Decision (Approve / Override / Request More Info / Escalate)", "Log Reviewer Rationale", "Edit Guidance Library", "View Complete Audit Trail"]
+      }
+    ]
+  },
+  "component_hierarchy": [
+    {
+      "name": "AppHeader",
+      "path": "frontend/src/components/AppHeader.tsx",
+      "description": "Institutional dark navy topbar with FedDGCAI crest mark, live role toggle dropdown, active mode badge, and quick navigation links (Requests Queue, Submit Request, Guidance Library, Audit Logs)."
+    },
+    {
+      "name": "RequestQueue",
+      "path": "frontend/src/components/RequestQueue.tsx",
+      "description": "Filterable and searchable data table with status tabs (All, Analyzing, Needs Info, Pending Review, Decided), risk level badges, aggregation risk flags indicator, and quick inspect drawer."
+    },
+    {
+      "name": "SubmitRequestForm",
+      "path": "frontend/src/components/SubmitRequestForm.tsx",
+      "description": "Multi-step or structured single-page submission: Title, project code, intended environment/use, drag-and-drop file attachments with preview (PDF, DOCX, TXT, CSV), related request selector, and instant preview of AI preliminary scanner."
+    },
+    {
+      "name": "AIAnalysisCockpit",
+      "path": "frontend/src/components/AIAnalysisCockpit.tsx",
+      "description": "The centerpiece review view answering the 3 core questions with clear visual hierarchy, confidence scores, and guidance citations."
+    },
+    {
+      "name": "AggregationRiskCard",
+      "path": "frontend/src/components/AggregationRiskCard.tsx",
+      "description": "Highlighted multi-source risk assessment box showing cross-attachment and cross-request connections across Capability, Location, and Schedule."
+    },
+    {
+      "name": "MissingInfoSection",
+      "path": "frontend/src/components/MissingInfoSection.tsx",
+      "description": "Interactive question-answering module for engineers to clarify ambiguities with one-click 'Re-run Analysis' trigger that updates confidence and recommendations dynamically."
+    },
+    {
+      "name": "ReviewerDecisionPanel",
+      "path": "frontend/src/components/ReviewerDecisionPanel.tsx",
+      "description": "Authorized reviewer panel with action buttons (Approve Approved Environment, Override AI Recommendation, Request More Info, Escalate to Formal Classification Review) + mandatory rationale input and immediate audit trail stamp."
+    },
+    {
+      "name": "GuidanceLibrary",
+      "path": "frontend/src/components/GuidanceLibrary.tsx",
+      "description": "Searchable reference repository with category filters (Taxonomies, Classification Guidance, Handling Requirements) and reviewer edit/add dialog."
+    },
+    {
+      "name": "AuditLogDrawer",
+      "path": "frontend/src/components/AuditLogDrawer.tsx",
+      "description": "Complete timestamped chronological decision history with before/after state diffs and actor attribution."
+    }
+  ],
+  "motion": {
+    "transitions": "transition-colors duration-150 ease-out, transition-opacity duration-150 ease-out",
+    "stagger_fade": "staggered entrance for list cards with opacity 0 to 1 and translateY(4px) to 0",
+    "badge_pulse": "subtle pulse for 'Analyzing' or 'Critical Aggregation Risk' badges"
+  },
+  "accessibility": {
+    "wcag_level": "AA",
+    "minimum_contrast": "4.5:1 for body and captions, 3:1 for large display elements",
+    "test_attributes": "All interactive elements (buttons, inputs, role selectors, tabs, decision options) MUST carry unique kebab-case data-testid attributes (e.g., data-testid='role-picker-toggle', data-testid='submit-request-btn', data-testid='ai-rerun-analysis-btn', data-testid='decision-approve-btn')."
+  },
+  "instructions_to_main_agent": [
+    "1. Read this design_guidelines.json thoroughly. The project uses FastAPI in backend/ and React 19 + Vite + Tailwind v4 in frontend/.",
+    "2. Seed rich, realistic enterprise datasets in backend/seed.py: include at least 6 diverse governance requests covering various industries/defense/sensitive data with pre-calculated aggregation risks (e.g. Flight test sensors + vendor logistics = Schedule/Location aggregation risk; Genomic data + patient zip = PII re-identification risk; Reactor cooling specs + valve CAD = Capability risk).",
+    "3. Support the 3 core questions vividly in the UI: 1) What kind of information? 2) What rules apply? 3) Where can it be stored, accessed, or shared?",
+    "4. Implement real AI analysis re-calculation: when an engineer answers a missing information question (e.g., 'Is this data intended for export? No, domestic use only'), the frontend/backend updates the status from 'Needs Info' to 'Pending Review' and recalculates the recommendation.",
+    "5. Provide the seamless Role Picker in the top header: switching between 'Engineer' and 'Reviewer' instantly switches view permissions and enabled actions (e.g. Reviewer decision panel vs Engineer answer input) with zero login hassle.",
+    "6. Include the Guidance Library with full CRUD / search so compliance officers can manage classification rules and handling requirements.",
+    "7. Strictly adhere to data-testid attributes on all buttons, forms, tabs, and status badges for automated testing."
+  ]
+}
